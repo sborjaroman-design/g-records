@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — G Records Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <nav id="nav" class="scrolled">
+    <a href="index.html" class="logo">G<span>.</span>Records</a>
+    <ul>
+      <li><a href="index.html">← Volver al sitio</a></li>
+      <li><a href="artistas.html">Artistas</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">← Inicio</a>
+    <a href="artistas.html">Artistas</a>
+  </div>
+
+  <div class="admin-wrap">
+
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <span>Panel</span>
+        <span class="gold">Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="#mensajes" class="admin-link active" data-section="mensajes">
+          <span class="admin-link-icon">✉</span> Mensajes
+          <span class="badge" id="badgeMensajes">0</span>
+        </a>
+        <a href="#artistas-admin" class="admin-link" data-section="artistas-admin">
+          <span class="admin-link-icon">♪</span> Artistas
+          <span class="badge" id="badgeArtistas">0</span>
+        </a>
+      </nav>
+      <button class="btn-danger" id="btnLimpiar">Limpiar todo</button>
+    </aside>
+
+    <main class="admin-main">
+
+      <section class="admin-section active" id="sec-mensajes">
+        <div class="admin-section-head">
+          <h2>Mensajes recibidos</h2>
+          <p class="admin-sub">Contactos enviados desde el formulario del sitio.</p>
+        </div>
+        <div class="mensajes-lista" id="mensajesLista">
+        </div>
+        <div class="empty-state" id="emptyMensajes">
+          <p>✉ No hay mensajes todavía.</p>
+          <p>Cuando alguien llene el formulario de contacto, aparecerá aquí.</p>
+        </div>
+      </section>
+
+      <section class="admin-section" id="sec-artistas-admin">
+        <div class="admin-section-head">
+          <h2>Gestión de Artistas</h2>
+          <p class="admin-sub">Agrega o elimina artistas del roster.</p>
+        </div>
+
+        <div class="add-artista-form">
+          <p class="tag">// Agregar nuevo artista</p>
+          <div class="add-form-grid">
+            <div class="add-field">
+              <label>Nombre artístico</label>
+              <input type="text" id="newNombre" placeholder="Ej: DJ Kronos"/>
+            </div>
+            <div class="add-field">
+              <label>Género</label>
+              <select id="newGenero">
+                <option value="" disabled selected>Selecciona</option>
+                <option>Reggaetón</option><option>Champeta</option>
+                <option>Dancehall</option><option>Afrobeat</option>
+                <option>Reggae</option><option>Acústico</option>
+                <option>Balada</option><option>Trap</option>
+                <option>Rap</option><option>Pop</option>
+              </select>
+            </div>
+            <div class="add-field">
+              <label>Descripción corta</label>
+              <input type="text" id="newDesc" placeholder="Ej: Artista emergente de Bogotá"/>
+            </div>
+            <div class="add-field">
+              <label>Color de tarjeta (inicial)</label>
+              <select id="newColor">
+                <option value="gold">Dorado</option>
+                <option value="purple">Morado</option>
+                <option value="green">Verde</option>
+                <option value="red">Rojo</option>
+                <option value="blue">Azul</option>
+              </select>
+            </div>
+          </div>
+          <div class="add-form-footer">
+            <button class="btn-main" id="btnAgregarArtista">Agregar artista →</button>
+            <span class="add-msg" id="addMsg"></span>
+          </div>
+        </div>
+
+        <div class="artistas-admin-lista" id="artistasAdminLista">
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
